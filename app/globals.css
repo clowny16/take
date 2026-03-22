@@ -1,0 +1,113 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --primary: #0A6EBD;
+    --primary-foreground: #ffffff;
+    --secondary: #00B4A6;
+    --accent: #E63946;
+    --success: #2DC653;
+    --warning: #F4A261;
+    --background: #F8FAFC;
+    --card: #FFFFFF;
+    --text: #1A202C;
+    --muted: #64748B;
+    --border: #E2E8F0;
+    --sidebar-width: 260px;
+    
+    --radius: 0.5rem;
+    --foreground: #1A202C;
+    --card-foreground: #1A202C;
+    --popover: #FFFFFF;
+    --popover-foreground: #1A202C;
+    --secondary-foreground: #FFFFFF;
+    --muted-foreground: #64748B;
+    --accent-foreground: #FFFFFF;
+    --destructive: #E63946;
+    --destructive-foreground: #FFFFFF;
+    --input: #E2E8F0;
+    --ring: #0A6EBD;
+  }
+
+  .dark {
+    --background: #0f172a;
+    --foreground: #f8fafc;
+    --card: #1e293b;
+    --card-foreground: #f8fafc;
+    --popover: #1e293b;
+    --popover-foreground: #f8fafc;
+    --primary: #0A6EBD;
+    --primary-foreground: #f8fafc;
+    --secondary: #00B4A6;
+    --secondary-foreground: #f8fafc;
+    --muted: #334155;
+    --muted-foreground: #94a3b8;
+    --accent: #E63946;
+    --accent-foreground: #f8fafc;
+    --destructive: #ef4444;
+    --destructive-foreground: #f8fafc;
+    --border: #334155;
+    --input: #334155;
+    --ring: #0A6EBD;
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--background);
+    color: var(--text);
+  }
+  
+  h1, h2, h3, .font-heading {
+    font-family: 'Fraunces', serif;
+  }
+}
+
+/* Card hover lift */
+.card-hover {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(10, 110, 189, 0.12);
+}
+
+/* Heartbeat animation for logo */
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  14% { transform: scale(1.15); }
+  28% { transform: scale(1); }
+  42% { transform: scale(1.1); }
+  70% { transform: scale(1); }
+}
+.animate-heartbeat {
+  animation: heartbeat 2s ease-in-out infinite;
+}
+
+/* Pulse for mic button */
+@keyframes pulse-ring {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(10, 110, 189, 0.4); }
+  70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(10, 110, 189, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(10, 110, 189, 0); }
+}
+.animate-pulse-ring {
+  animation: pulse-ring 1.5s cubic-bezier(0.455, 0.03, 0.515, 0.955) infinite;
+}
+
+/* Sidebar active item */
+.sidebar-item-active {
+  border-left: 3px solid var(--primary);
+  background: rgba(10, 110, 189, 0.08);
+  color: var(--primary);
+  font-weight: 600;
+}
